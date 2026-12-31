@@ -23,6 +23,7 @@ const HUNT = {
       title: "Skatt 1", color: "#ff8a3d", words: ["ROSKIS", "SOPKORG"],
       clues: [
         { type: "text", tab: "Gåta", text: "Jag hjälper elden att leva och stugan att bli varm. Mina bitar vilar i rader tills någon behöver dem." },
+        { type: "cipher", tab: "Kod", text: "Titta där veden vilar", shift: 3 },
         { type: "text", tab: "Hjälp", text: "Leta vid vedboden, där klabbarna sover i rader." },
       ],
     },
@@ -30,6 +31,7 @@ const HUNT = {
       title: "Skatt 2", color: "#ff5fa2", words: ["SCHAKT", "FOLK"],
       clues: [
         { type: "text", tab: "Gåta", text: "Jag har en mun men talar aldrig. Jag slukar brev och räkningar men blir aldrig mätt." },
+        { type: "scramble", tab: "Pussel", word: "POSTLÅDAN", reward: "Rätt! Gå dit och leta efter lappen." },
         { type: "text", tab: "Hjälp", text: "Titta vid postlådan." },
       ],
     },
@@ -37,6 +39,7 @@ const HUNT = {
       title: "Skatt 3", color: "#b98cff", words: ["SISU", "BESLUTSAM"],
       clues: [
         { type: "text", tab: "Gåta", text: "Jag har legat här längre än någon i huset har levt. Jag är grå, tung och flyttar mig aldrig, inte ens för ett troll." },
+        { type: "flashlight", tab: "Lykta", text: "Stor, grå och gammal. Leta bakom stenen." },
         { type: "text", tab: "Hjälp", text: "Sök vid den stora stenen." },
       ],
     },
@@ -44,6 +47,7 @@ const HUNT = {
       title: "Skatt 4", color: "#3ddc84", words: ["LÖYLY", "BASTUÅNGA"],
       clues: [
         { type: "text", tab: "Gåta", text: "Grön är jag sommar som vinter. Jag har tusen nålar men syr aldrig en enda söm." },
+        { type: "cipher", tab: "Kod", text: "Under den gamla granen", shift: 5 },
         { type: "text", tab: "Hjälp", text: "Gå till den gamla granen vid skogskanten." },
       ],
     },
@@ -51,6 +55,8 @@ const HUNT = {
       title: "Skatten", color: "#ffd23f",
       clues: [
         { type: "text", tab: "Gåta", text: "Sista gömman! Här går folk in frusna och kommer ut röda. Ångan viskar var godiset väntar." },
+        { type: "scramble", tab: "Pussel", word: "BASTUN", reward: "Rätt! Godiset väntar där." },
+        { type: "flashlight", tab: "Lykta", text: "Leta vid trappan." },
         { type: "text", tab: "Hjälp", text: "Titta vid bastutrappan." },
       ],
     },

@@ -46,7 +46,7 @@ button.big { width: 100%; margin-top: .75rem; min-height: 4rem; font-size: 1.375
 
 #title { border-left: .5rem solid var(--accent); padding-left: .6rem; }
 .tabs { display: flex; gap: .4rem; overflow-x: auto; padding: 3px; }
-.tabs button { flex: 1 0 auto; background: var(--card); color: var(--text); }
+.tabs button { flex: 1 0 auto; padding-inline: .5rem; background: var(--card); color: var(--text); }
 .tabs button[aria-selected="true"] { background: var(--accent); color: #1d1540; }
 .panel { margin-top: .4rem; min-height: 9rem; border: 3px solid var(--accent); }
 .clue-text { font-size: 1.3125rem; margin: 0; }
@@ -70,3 +70,24 @@ input { flex: 1; min-width: 0; padding: .4rem .9rem; border: 3px solid var(--lin
 @keyframes rainbow { to { filter: hue-rotate(360deg); } }
 @keyframes shake { 20%, 60% { translate: -10px; } 40%, 80% { translate: 10px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* Ledtrådstyper */
+.panel img, .panel video { display: block; width: 100%; border-radius: 12px; }
+.panel audio { width: 100%; }
+button.photo { padding: 0; background: none; border: 0; width: 100%; }
+.lightbox { padding: 0; border: 0; border-radius: 16px; max-width: 95vw; max-height: 90vh; background: #000; }
+.lightbox img { display: block; max-width: 95vw; max-height: 90vh; }
+.lightbox::backdrop { background: rgb(0 0 0 / .85); }
+.cipher-text { font-size: 1.6rem; font-weight: 700; letter-spacing: .06em; text-align: center; overflow-wrap: anywhere; }
+.cipher-text.solved { color: var(--accent); }
+:root[data-theme="light"] .cipher-text.solved { color: var(--text); text-decoration: underline .3rem var(--accent); }
+.wheel { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.wheel button { min-width: 5rem; }
+.count { min-width: 6rem; text-align: center; }
+.letters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.letters button { width: 3.25rem; padding: 0; font-size: 1.5rem; }
+.letters button:disabled { opacity: .25; }
+.torch { position: relative; min-height: 11rem; display: grid; place-items: center; overflow: hidden; border-radius: 12px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.torch p { margin: 0; padding: 1rem; font-size: 1.6rem; font-weight: 700; text-align: center; }
+.dark { position: absolute; inset: 0; background: radial-gradient(circle at var(--x, -200px) var(--y, -200px), transparent 0 2.75rem, #000 4.25rem); }
+button.plain { margin-top: .5rem; background: none; color: var(--text); border-color: var(--line); }

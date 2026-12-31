@@ -212,3 +212,5 @@ new ResizeObserver(() => {
 applySettings();
 if (state.started) goHunt();
 else show("start");
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
