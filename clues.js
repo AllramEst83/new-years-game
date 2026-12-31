@@ -114,6 +114,7 @@ const CLUE_TYPES = {
     area.addEventListener("pointermove", move);
     if (clue.src) content.addEventListener("error", () => missing(area));
     box.append(el("p", { textContent: "Det är kolmörkt! Dra med fingret för att lysa." }), area);
+    if (clue.src) addText(clue, box);
   },
 };
 

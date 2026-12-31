@@ -40,7 +40,7 @@ const HUNT = {
       clues: [
         { type: "text", tab: "Gåta", text: "Jag har många långa gröna tungor men säger aldrig något. Jag fryser inte fast det är vinter. Jag bor intill en stig." },
         { type: "cipher", tab: "Kod", text: "Vid stigen till höger", shift: 4 },
-        { type: "image", tab: "Foto", src: "media/buske.jpg", alt: "Avlånga gröna blad", text: "Var växer de här bladen?" },
+        { type: "flashlight", tab: "Lykta", src: "media/buske.jpg", alt: "Avlånga gröna blad", text: "Var växer de här bladen?" },
       ],
     },
     {
@@ -48,7 +48,7 @@ const HUNT = {
       clues: [
         { type: "text", tab: "Gåta", text: "Jag hjälper elden att leva och stugan att bli varm. Mina bitar vilar i rader tills någon behöver dem." },
         { type: "scramble", tab: "Pussel", word: "CARPORTEN", reward: "Rätt! Leta efter träet där." },
-        { type: "image", tab: "Foto", src: "media/vedstall.jpg", alt: "Närbild på staplade vedklabbar", text: "Var ligger de här?" },
+        { type: "flashlight", tab: "Lykta", src: "media/vedstall.jpg", alt: "Närbild på staplade vedklabbar", text: "Var ligger de här?" },
       ],
     },
     {
