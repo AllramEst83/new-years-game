@@ -115,7 +115,15 @@ function foundWord(index, typed) {
   Effects.success();
 }
 
+const PARTY_TITLES = ["Ballongfest!", "Poppa loss!", "Ännu fler ballonger!"];
+let parties = 0, popped = 0, swallowClick = false;
+
 function finish(celebrate) {
+  parties = popped = 0;
+  $("finale-title").textContent = "Ni klarade det!";
+  $("finale-text").textContent = "Skatten är er. Vänta in alla och dela godiset mellan alla sju!";
+  $("finale-shout").textContent = "GOTT NYTT ÅR!";
+  $("party").textContent = "Fira en gång till";
   show("finale");
   if (celebrate) Effects.finale();
 }
@@ -172,7 +180,38 @@ $("begin").addEventListener("click", () => {
 });
 $("next").addEventListener("click", goHunt);
 $("back").addEventListener("click", goHunt);
-$("party").addEventListener("click", () => { Effects.unlock(); Effects.finale(); });
+$("party").addEventListener("click", () => {
+  Effects.unlock();
+  $("finale-title").textContent = PARTY_TITLES[parties++ % PARTY_TITLES.length];
+  $("finale-text").textContent = "Tryck på ballongerna så smäller de. Dra med fingret i konfettin!";
+  $("finale-shout").textContent = `POPPADE: ${popped}`;
+  $("party").textContent = "Fler ballonger!";
+  Effects.party();
+});
+
+// Lek med konfetti och ballonger på sista sidan.
+addEventListener("pointerdown", (event) => {
+  swallowClick = false;
+  if ($("finale").hidden) return;
+  Effects.unlock();
+  const { clientX: x, clientY: y } = event;
+  if (Effects.pop(x, y)) {
+    swallowClick = true; // en ballong framför en knapp ska inte trycka på knappen
+    $("finale-shout").textContent = `POPPADE: ${++popped}`;
+  } else if (!event.target.closest("button")) {
+    Effects.push(x, y);
+    Effects.burst(x, y, 14, { speed: 8 });
+  }
+});
+addEventListener("pointermove", (event) => {
+  if (!$("finale").hidden) Effects.push(event.clientX, event.clientY);
+});
+addEventListener("click", (event) => {
+  if (!swallowClick || !event.detail) return;
+  swallowClick = false;
+  event.stopPropagation();
+  event.preventDefault();
+}, true);
 
 $("reset").addEventListener("click", () => {
   if (!confirm("Vill ni verkligen återställa appen? Allt börjar om från början.")) return;

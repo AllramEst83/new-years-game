@@ -5,7 +5,7 @@ const Effects = (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = document.getElementById("fx");
   const ctx = canvas.getContext("2d");
-  let parts = [], frame = 0, last = 0, timers = [], audio = null, muted = false;
+  let parts = [], balloons = [], frame = 0, last = 0, timers = [], audio = null, muted = false;
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = () => COLORS[Math.floor(Math.random() * COLORS.length)];
@@ -17,6 +17,10 @@ const Effects = (() => {
       parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: rand(5, 11), spin: rand(0, 7),
         color: color || pick(), spark, life: spark ? rand(45, 75) : rand(140, 240) });
     }
+    run();
+  }
+
+  function run() {
     if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
 
@@ -40,7 +44,63 @@ const Effects = (() => {
       else { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin); ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2 * Math.abs(Math.cos(p.spin)) + 1); ctx.restore(); }
     }
     ctx.globalAlpha = 1;
-    frame = parts.length ? requestAnimationFrame(tick) : 0;
+    balloons = balloons.filter((b) => (b.y -= b.speed * step) > -b.r * 3);
+    for (const b of balloons) drawBalloon(b, now);
+    frame = parts.length || balloons.length ? requestAnimationFrame(tick) : 0;
+  }
+
+  /* Ballonger */
+  const sway = (b, now) => b.x + Math.sin(now / 600 + b.phase) * 14;
+
+  function drawBalloon(b, now) {
+    const x = sway(b, now);
+    ctx.strokeStyle = "#999"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x, b.y + b.r * 1.2); ctx.quadraticCurveTo(x - 10, b.y + b.r * 1.9, x + 4, b.y + b.r * 2.7); ctx.stroke();
+    ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.ellipse(x, b.y, b.r, b.r * 1.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, b.y + b.r * 1.15); ctx.lineTo(x - 6, b.y + b.r * 1.36); ctx.lineTo(x + 6, b.y + b.r * 1.36); ctx.fill();
+    ctx.fillStyle = "rgb(255 255 255 / .45)";
+    ctx.beginPath(); ctx.ellipse(x - b.r * 0.38, b.y - b.r * 0.48, b.r * 0.16, b.r * 0.3, 0.6, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function balloon() {
+    const r = rand(30, 44);
+    balloons.push({ x: rand(r, innerWidth - r), y: innerHeight + r, r, speed: calm.matches ? 1 : rand(1.4, 2.8), phase: rand(0, 7), color: pick() });
+    run();
+  }
+
+  // Ballongfest: fyrtio ballonger som stiger en efter en.
+  function party() {
+    stop();
+    for (let i = 0; i < 40; i++) timers.push(setTimeout(balloon, i * 400));
+    fanfare(0);
+    burst(innerWidth / 2, innerHeight * 0.4, 120, { speed: 16 });
+  }
+
+  // Smäller ballongen under fingret, om det finns någon.
+  function pop(x, y) {
+    const now = performance.now();
+    for (let i = balloons.length - 1; i >= 0; i--) {
+      const b = balloons[i];
+      if (Math.hypot((x - sway(b, now)) / (b.r + 12), (y - b.y) / (b.r * 1.2 + 12)) > 1) continue;
+      balloons.splice(i, 1);
+      burst(x, y, 35, { speed: 10, color: b.color });
+      noise(0, 0.12, 0.6); tone(600, 0, 0.12, "square", 0.15, 120);
+      navigator.vibrate?.(40);
+      return true;
+    }
+    return false;
+  }
+
+  // Fingret knuffar undan konfettin.
+  function push(x, y) {
+    for (const p of parts) {
+      const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy);
+      if (d > 90 || d < 1) continue;
+      const force = (1 - d / 90) * 9;
+      p.vx += (dx / d) * force; p.vy += (dy / d) * force - 1;
+      p.life = Math.max(p.life, 90);
+    }
   }
 
   /* Ljud */
@@ -101,7 +161,7 @@ const Effects = (() => {
     }
   }
 
-  function stop() { timers.forEach(clearTimeout); timers = []; parts = []; }
+  function stop() { timers.forEach(clearTimeout); timers = []; parts = []; balloons = []; run(); }
 
   // Den stora finalen: ungefär femton sekunder kaos.
   function finale() {
@@ -114,5 +174,5 @@ const Effects = (() => {
     navigator.vibrate?.([200, 100, 200, 100, 500]);
   }
 
-  return { unlock, success, wrong, finale, stop, setMuted: (value) => { muted = value; } };
+  return { unlock, success, wrong, finale, party, pop, push, burst, stop, setMuted: (value) => { muted = value; } };
 })();
