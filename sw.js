@@ -1,7 +1,7 @@
 "use strict";
 /* Gör att spelet fungerar utan täckning efter första besöket.
    Nätet går först (så att ändringar kommer fram), annars den sparade kopian. */
-const CACHE = "skattjakt-1";
+const CACHE = "skattjakt-2";
 const FILES = ["./", "index.html", "style.css", "content.js", "terrain.js", "effects.js", "clues.js", "script.js", "fonts/fredoka.woff2"];
 
 self.addEventListener("install", (event) => {
