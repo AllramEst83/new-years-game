@@ -41,7 +41,7 @@ const CLUE_TYPES = {
     const secret = rotate(clue.text, shift);
     const out = el("p", { className: "cipher-text" });
     const wheel = codeWheel((turn, settled) => {
-      out.textContent = rotate(secret, -turn);
+      setLetters(out, rotate(secret, -turn));
       out.classList.toggle("solved", turn === shift);
       if (settled && turn === shift) Effects.solved();
     });
@@ -61,9 +61,9 @@ const CLUE_TYPES = {
 
     let done = 0;
     const answer = el("p", { className: "cipher-text" });
-    const status = el("p", { textContent: "Tryck på bokstäverna i rätt ordning." });
+    const status = el("p", { className: "status", textContent: "Tryck på bokstäverna i rätt ordning." });
     status.setAttribute("role", "status");
-    const draw = () => { answer.textContent = word.map((ch, i) => (i < done ? ch : "_")).join(" "); };
+    const draw = () => { setLetters(answer, word.map((ch, i) => (i < done ? ch : "_")).join("")); };
     const letters = order.map((i) => {
       const button = el("button", { type: "button", textContent: word[i] });
       button.addEventListener("click", () => {
@@ -109,17 +109,16 @@ const CLUE_TYPES = {
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
 
-// Två ringar med alfabetet. Den inre går att snurra med fingret eller piltangenterna.
+// Ett hjul med alfabetet som går att snurra med fingret eller piltangenterna.
 function codeWheel(onTurn) {
   const size = ALPHABET.length, step = 360 / size;
   const ring = (radius, name) => [...ALPHABET].map((ch, i) =>
     `<text class="${name}" transform="rotate(${i * step}) translate(0 ${-radius})">${ch}</text>`).join("");
   const wheel = el("div", { className: "wheel", tabIndex: 0 });
   wheel.innerHTML = `<svg viewBox="-150 -150 300 300" aria-hidden="true">
-    <circle class="outer" r="148"/>${ring(132, "outer-letter")}
-    <g class="rotor"><circle class="inner" r="117"/>${ring(100, "inner-letter")}
-      <circle class="hub" r="78"/>
-      ${[0, 60, 120, 180, 240, 300].map((d) => `<circle class="grip" cx="0" cy="-58" r="9" transform="rotate(${d})"/>`).join("")}
+    <g class="rotor"><circle class="inner" r="148"/>${ring(128, "inner-letter")}
+      <circle class="hub" r="100"/>
+      ${[0, 60, 120, 180, 240, 300].map((d) => `<circle class="grip" cx="0" cy="-74" r="12" transform="rotate(${d})"/>`).join("")}
     </g>
     <text class="count" y="2"></text>
   </svg>`;
@@ -197,6 +196,16 @@ function codeWheel(onTurn) {
   });
   draw();
   return wheel;
+}
+
+// Varje bokstav får en lika bred plats, så att raderna inte bryts om när texten ändras.
+function setLetters(node, text) {
+  node.setAttribute("role", "img");
+  node.setAttribute("aria-label", text);
+  node.replaceChildren(...text.split(" ").flatMap((word, i) => [
+    ...(i ? [" "] : []),
+    el("span", { className: "word" }, ...[...word].map((ch) => el("span", { className: "letter", textContent: ch }))),
+  ]));
 }
 
 function addText(clue, box) {
