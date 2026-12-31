@@ -141,6 +141,9 @@ const Effects = (() => {
 
   function wrong() { tone(220, 0, 0.3, "sawtooth", 0.12, 110); navigator.vibrate?.(200); }
 
+  const click = () => tone(1400, 0, 0.04, "square", 0.05);
+  const solved = () => { [784, 988, 1319].forEach((f, i) => tone(f, i * 0.08, 0.25)); navigator.vibrate?.(120); };
+
   function firework() {
     const x = rand(0.15, 0.85) * innerWidth, y = rand(0.12, 0.45) * innerHeight;
     burst(x, y, 70, { speed: 9, spark: true, color: pick() });
@@ -174,5 +177,5 @@ const Effects = (() => {
     navigator.vibrate?.([200, 100, 200, 100, 500]);
   }
 
-  return { unlock, success, wrong, finale, party, pop, push, burst, stop, setMuted: (value) => { muted = value; } };
+  return { unlock, click, solved, success, wrong, finale, party, pop, push, burst, stop, setMuted: (value) => { muted = value; } };
 })();

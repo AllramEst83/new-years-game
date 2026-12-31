@@ -30,7 +30,7 @@ const CLUE_TYPES = {
   video(clue, box) { media("video", clue, box); },
   audio(clue, box) { media("audio", clue, box); },
 
-  // Vrid på hjulet tills meddelandet går att läsa.
+  // Snurra på kodhjulet tills meddelandet går att läsa.
   cipher(clue, box) {
     const size = ALPHABET.length;
     const rotate = (text, by) => [...text.toUpperCase()].map((ch) => {
@@ -39,24 +39,13 @@ const CLUE_TYPES = {
     }).join("");
     const shift = clue.shift || 3;
     const secret = rotate(clue.text, shift);
-    let turn = 0;
     const out = el("p", { className: "cipher-text" });
-    const count = el("span", { className: "count" });
-    const draw = () => {
+    const wheel = codeWheel((turn, settled) => {
       out.textContent = rotate(secret, -turn);
       out.classList.toggle("solved", turn === shift);
-      count.textContent = `Hjulet: ${turn}`;
-    };
-    const step = (by) => { turn = (turn + by + size) % size; draw(); };
-    const less = el("button", { type: "button", textContent: "◀" });
-    const more = el("button", { type: "button", textContent: "▶" });
-    less.setAttribute("aria-label", "Vrid bakåt");
-    more.setAttribute("aria-label", "Vrid framåt");
-    less.addEventListener("click", () => step(-1));
-    more.addEventListener("click", () => step(1));
-    box.append(el("p", { textContent: "Hemlig kod! Vrid på hjulet tills du kan läsa." }), out,
-      el("div", { className: "wheel" }, less, count, more));
-    draw();
+      if (settled && turn === shift) Effects.solved();
+    });
+    box.append(el("p", { textContent: "Hemlig kod! Snurra på hjulet tills du kan läsa." }), out, wheel);
   },
 
   // Tryck på bokstäverna i rätt ordning.
@@ -119,6 +108,96 @@ const CLUE_TYPES = {
 };
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
+
+// Två ringar med alfabetet. Den inre går att snurra med fingret eller piltangenterna.
+function codeWheel(onTurn) {
+  const size = ALPHABET.length, step = 360 / size;
+  const ring = (radius, name) => [...ALPHABET].map((ch, i) =>
+    `<text class="${name}" transform="rotate(${i * step}) translate(0 ${-radius})">${ch}</text>`).join("");
+  const wheel = el("div", { className: "wheel", tabIndex: 0 });
+  wheel.innerHTML = `<svg viewBox="-150 -150 300 300" aria-hidden="true">
+    <circle class="outer" r="148"/>${ring(132, "outer-letter")}
+    <g class="rotor"><circle class="inner" r="117"/>${ring(100, "inner-letter")}
+      <circle class="hub" r="78"/>
+      ${[0, 60, 120, 180, 240, 300].map((d) => `<circle class="grip" cx="0" cy="-58" r="9" transform="rotate(${d})"/>`).join("")}
+    </g>
+    <text class="count" y="2"></text>
+  </svg>`;
+  wheel.setAttribute("role", "slider");
+  wheel.setAttribute("aria-label", "Kodhjulet");
+  wheel.setAttribute("aria-valuemin", "0");
+  wheel.setAttribute("aria-valuemax", String(size - 1));
+
+  const rotor = wheel.querySelector(".rotor"), count = wheel.querySelector(".count");
+  let angle = 0, turn = -1, frame = 0, held = null, lastAngle = 0, lastTime = 0, speed = 0;
+
+  function draw(settled) {
+    rotor.setAttribute("transform", `rotate(${angle})`);
+    const next = ((Math.round(angle / step) % size) + size) % size;
+    const changed = next !== turn;
+    if (changed && turn >= 0) Effects.click();
+    turn = next;
+    count.textContent = turn;
+    wheel.setAttribute("aria-valuenow", String(turn));
+    if (changed || settled) onTurn(turn, settled);
+  }
+  function settle() {
+    angle = Math.round(angle / step) * step;
+    draw(true);
+  }
+  // Hjulet fortsätter snurra en stund efter en knuff.
+  function coast(before) {
+    frame = requestAnimationFrame((now) => {
+      if (!wheel.isConnected) return;
+      const passed = Math.max(0, Math.min(now - before, 40));
+      angle += speed * passed;
+      speed *= 0.994 ** passed;
+      if (Math.abs(speed) < 0.02) return settle();
+      draw();
+      coast(now);
+    });
+  }
+  const pointerAngle = (event) => {
+    const r = wheel.getBoundingClientRect();
+    return Math.atan2(event.clientY - r.top - r.height / 2, event.clientX - r.left - r.width / 2) * 180 / Math.PI;
+  };
+
+  wheel.addEventListener("pointerdown", (event) => {
+    Effects.unlock();
+    cancelAnimationFrame(frame);
+    held = event.pointerId;
+    wheel.setPointerCapture(held);
+    lastAngle = pointerAngle(event); lastTime = event.timeStamp; speed = 0;
+  });
+  wheel.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== held) return;
+    const now = pointerAngle(event);
+    const moved = ((now - lastAngle + 540) % 360) - 180;
+    speed = moved / Math.max(event.timeStamp - lastTime, 8);
+    lastAngle = now; lastTime = event.timeStamp;
+    angle += moved;
+    draw();
+  });
+  const release = (event) => {
+    if (event.pointerId !== held) return;
+    held = null;
+    speed = Math.max(-1, Math.min(1, speed));
+    if (event.type === "pointerup" && event.timeStamp - lastTime < 80 && Math.abs(speed) > 0.15) coast(performance.now());
+    else settle();
+  };
+  wheel.addEventListener("pointerup", release);
+  wheel.addEventListener("pointercancel", release);
+  wheel.addEventListener("keydown", (event) => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!by) return;
+    event.preventDefault();
+    cancelAnimationFrame(frame);
+    angle += by * step;
+    settle();
+  });
+  draw();
+  return wheel;
+}
 
 function addText(clue, box) {
   if (clue.text) box.append(el("p", { className: "clue-text", textContent: clue.text }));
