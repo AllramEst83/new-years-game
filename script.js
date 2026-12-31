@@ -8,7 +8,8 @@ const KEY = "skattjakt-v1";
 const SPOTS = [[12, 70], [31, 30], [50, 68], [70, 30], [88, 62]];
 
 /* ---------- Sparat läge ---------- */
-const state = { started: false, found: 0, muted: false, theme: "dark" };
+const DEFAULTS = { started: false, found: 0, muted: false, theme: "dark" };
+const state = { ...DEFAULTS };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch {}
 state.found = Math.max(0, Math.min(TOTAL, Number(state.found) || 0));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -31,7 +32,7 @@ function match(word) {
 
 /* ---------- Vyer ---------- */
 function show(screen) {
-  for (const id of ["start", "hunt", "found", "finale"]) $(id).hidden = id !== screen;
+  for (const id of ["start", "hunt", "found", "settings", "finale"]) $(id).hidden = id !== screen;
   scrollTo(0, 0);
   if (screen === "hunt") drawMap();
 }
@@ -174,13 +175,24 @@ $("back").addEventListener("click", goHunt);
 $("party").addEventListener("click", () => { Effects.unlock(); Effects.finale(); });
 
 $("reset").addEventListener("click", () => {
-  if (!confirm("Börja om från början? Alla hittade skatter nollställs på den här telefonen.")) return;
-  Object.assign(state, { started: false, found: 0 });
+  if (!confirm("Vill ni verkligen återställa appen? Allt börjar om från början.")) return;
+  Object.assign(state, DEFAULTS);
   viewing = 0;
-  save();
+  try { localStorage.removeItem(KEY); } catch {}
+  applySettings();
   Effects.stop();
   show("start");
 });
+
+// Inställningarna öppnas ovanpå den vy man var på, och stängs tillbaka dit.
+let previous = "start";
+$("gear").addEventListener("click", () => {
+  if (!$("settings").hidden) return;
+  previous = ["start", "hunt", "found", "finale"].find((id) => !$(id).hidden) || "start";
+  Effects.stop();
+  show("settings");
+});
+$("close").addEventListener("click", () => show(previous));
 
 function applySettings() {
   const dark = state.theme !== "light";

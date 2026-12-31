@@ -19,7 +19,7 @@
     <span class="brand">Skattjakten</span>
     <button type="button" class="icon" id="sound"></button>
     <button type="button" class="icon" id="theme"></button>
-    <button type="button" class="icon" id="reset" aria-label="Börja om">↺</button>
+    <button type="button" class="icon" id="gear" aria-label="Inställningar">⚙️</button>
   </header>
 
   <main>
@@ -68,6 +68,16 @@
       <p>Ropa ordet till de andra!</p>
       <p class="shout" id="found-word"></p>
       <button type="button" class="big" id="next">Nästa skatt</button>
+    </section>
+
+    <section id="settings" hidden>
+      <h1>Inställningar</h1>
+      <div class="card">
+        <h2>Återställ appen</h2>
+        <p>Alla hittade skatter nollställs på den här telefonen. Tema och ljud återgår till det vanliga.</p>
+        <button type="button" class="big danger" id="reset">Återställ appen</button>
+      </div>
+      <button type="button" class="big" id="close">Tillbaka</button>
     </section>
 
     <section id="finale" class="celebrate" hidden>

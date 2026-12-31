@@ -91,3 +91,5 @@ button.photo { padding: 0; background: none; border: 0; width: 100%; }
 .torch p { margin: 0; padding: 1rem; font-size: 1.6rem; font-weight: 700; text-align: center; }
 .dark { position: absolute; inset: 0; background: radial-gradient(circle at var(--x, -200px) var(--y, -200px), transparent 0 2.75rem, #000 4.25rem); }
 button.plain { margin-top: .5rem; background: none; color: var(--text); border-color: var(--line); }
+
+button.danger { background: #c62848; color: #fff; }
