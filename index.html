@@ -1,34 +1,84 @@
 <!DOCTYPE html>
-<html lang="sv-FI">
+<html lang="sv-FI" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skattjakt på kommande</title>
-  <meta name="description" content="En skattjakt ute i verkligheten är på kommande. Sidan är under arbete.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nyårsskattjakten</title>
+  <meta name="description" content="En skattjakt ute i verkligheten.">
+  <meta name="theme-color" content="#0f1230">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M2 2h28v28H2z'/%3E%3Cpath fill='%23e8590c' d='M30 2v28H2z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="terrain.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="clues.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <section class="intro">
-      <h1>En skattjakt är på kommande</h1>
-      <p>Vi bygger ett spel som spelas ute i verkligheten. Ledtrådarna får du här, men skatten måste du gå ut och hitta.</p>
-      <p>Sidan är ännu under arbete. Titta in igen lite senare!</p>
+  <header>
+    <span class="brand">Skattjakten</span>
+    <button type="button" class="icon" id="sound"></button>
+    <button type="button" class="icon" id="theme"></button>
+    <button type="button" class="icon" id="reset" aria-label="Börja om">↺</button>
+  </header>
 
-      <div class="game" id="game" hidden>
-        <h2>Öva så länge</h2>
-        <p id="help">Det finns en skatt gömd på kartan. Tryck där du vill gräva.</p>
-        <p class="status" id="status" role="status"></p>
-        <button type="button" id="reset" hidden>Göm en ny skatt</button>
+  <main>
+    <noscript><p class="card">Skattjakten kräver att JavaScript är påslaget.</p></noscript>
+
+    <section id="start" hidden>
+      <h1>Nyårs&shy;skattjakten</h1>
+      <p>Fyra hemliga ord leder er till den stora skatten. Hittar ni ett ord, ropa det till alla!</p>
+      <div class="card">
+        <h2>Regler i mörkret</h2>
+        <ul>
+          <li>Gå alltid minst två tillsammans.</li>
+          <li>Håll er inom området som de vuxna har visat.</li>
+          <li>Håll er borta från raketer och is.</li>
+          <li>Ta med en lampa och klä er varmt.</li>
+        </ul>
+      </div>
+      <button type="button" class="big" id="begin">Starta jakten</button>
+    </section>
+
+    <section id="hunt" hidden>
+      <div class="map" id="map">
+        <canvas id="terrain" aria-hidden="true"></canvas>
+        <svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="controls"></div>
+      </div>
+      <h2 id="title"></h2>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Ledtrådar"></div>
+      <div class="card panel" id="panel" role="tabpanel" tabindex="0"></div>
+      <div class="dock">
+        <p class="message" id="message" role="status"></p>
+        <form id="answer" autocomplete="off">
+          <label for="word">Hemligt ord</label>
+          <div class="row">
+            <input id="word" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="30">
+            <button type="submit">Lås upp</button>
+          </div>
+        </form>
+        <button type="button" class="big" id="treasure">Vi hittade skatten!</button>
+        <button type="button" class="big" id="back">Tillbaka till jakten</button>
       </div>
     </section>
 
-    <div class="map" id="map">
-      <canvas id="terrain" aria-hidden="true"></canvas>
-      <svg id="course" aria-hidden="true"></svg>
-    </div>
+    <section id="found" class="celebrate" hidden>
+      <h1 id="found-title"></h1>
+      <p>Ropa ordet till de andra!</p>
+      <p class="shout" id="found-word"></p>
+      <button type="button" class="big" id="next">Nästa skatt</button>
+    </section>
+
+    <section id="finale" class="celebrate" hidden>
+      <p class="trophy" aria-hidden="true">🏆🍬🎆</p>
+      <h1>Ni klarade det!</h1>
+      <p>Skatten är er. Vänta in alla och dela godiset mellan alla sju!</p>
+      <p class="shout">GOTT NYTT ÅR!</p>
+      <button type="button" class="big" id="party">Fira en gång till</button>
+    </section>
   </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
 </body>
 </html>
