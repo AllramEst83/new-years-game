@@ -1,0 +1,103 @@
+:root {
+  --ink: #1d1a16;
+  --paper: #ffffff;
+  --course: #a3158a; /* banpåtryckets lila på en orienteringskarta */
+  --open: #fbd27a;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.55 "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+main {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-rows: auto minmax(22rem, 1fr);
+}
+
+.intro { padding: 2rem 1.25rem 1.5rem; }
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 { margin: 0 0 0.25rem; font-size: 1.125rem; }
+
+p { margin: 0 0 0.75rem; max-width: 34em; }
+
+.game {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--course);
+}
+
+/* Reserverad höjd så att kartan inte hoppar när texten byts */
+.status {
+  min-height: 3.1em;
+  margin: 0;
+  color: var(--course);
+  font-weight: 700;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--course);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #7f0f6b; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.map {
+  position: relative;
+  overflow: hidden;
+  background: var(--open);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map.ready { cursor: crosshair; }
+.map.found { cursor: default; }
+.map:focus-visible { outline-offset: -3px; }
+
+.map canvas,
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#course { fill: none; stroke: var(--course); stroke-width: 3; }
+
+#course text {
+  fill: var(--course);
+  stroke: #fff;
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#course .cursor { stroke: var(--ink); stroke-width: 2; }
+
+@media (min-width: 56rem) {
+  main { grid-template: 1fr / minmax(24rem, 5fr) 8fr; }
+  .intro { align-self: center; padding: 3rem clamp(2rem, 4vw, 4.5rem); }
+}
