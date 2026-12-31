@@ -113,9 +113,7 @@ const CLUE_TYPES = {
     area.addEventListener("pointerdown", move);
     area.addEventListener("pointermove", move);
     if (clue.src) content.addEventListener("error", () => missing(area));
-    const lights = el("button", { type: "button", className: "plain", textContent: "Tänd taklampan" });
-    lights.addEventListener("click", () => { dark.hidden = !dark.hidden; });
-    box.append(el("p", { textContent: "Det är kolmörkt! Dra med fingret för att lysa." }), area, lights);
+    box.append(el("p", { textContent: "Det är kolmörkt! Dra med fingret för att lysa." }), area);
   },
 };
 

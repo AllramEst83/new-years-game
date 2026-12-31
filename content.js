@@ -25,7 +25,6 @@ const HUNT = {
         { type: "text", tab: "Gåta", text: "Jag är klädd för fest fast julen redan har varit. Jag står ute hela natten och lyser i rött, grönt, gult och blått. Vem är jag?" },
         { type: "cipher", tab: "Kod", text: "Leta mitt på bakgården", shift: 3 },
         { type: "flashlight", tab: "Lykta", src: "media/gran.jpg", alt: "Ett träd med färgglada lampor i mörkret" },
-        { type: "text", tab: "Hjälp", text: "Gå till julgranen mitt i trädgården bakom huset." },
       ],
     },
     {
@@ -34,7 +33,6 @@ const HUNT = {
         { type: "text", tab: "Gåta", text: "Jag är rund och grå och står långt borta. Jag ser ut som en brunn, men i mig finns bara jord." },
         { type: "scramble", tab: "Pussel", word: "BETONGRÖR", reward: "Rätt! Det står längst bort på tomten." },
         { type: "flashlight", tab: "Lykta", src: "media/betongror.jpg", alt: "Något runt och ljust i mörkret" },
-        { type: "text", tab: "Hjälp", text: "Gå till betongröret i bortre änden av tomten." },
       ],
     },
     {
@@ -43,7 +41,6 @@ const HUNT = {
         { type: "text", tab: "Gåta", text: "Jag har många långa gröna tungor men säger aldrig något. Jag fryser inte fast det är vinter. Jag bor intill en stig." },
         { type: "cipher", tab: "Kod", text: "Vid stigen till höger", shift: 4 },
         { type: "image", tab: "Foto", src: "media/buske.jpg", alt: "Avlånga gröna blad", text: "Var växer de här bladen?" },
-        { type: "text", tab: "Hjälp", text: "Sök vid busken med de långa bladen, till höger på baksidan, längs en av stigarna." },
       ],
     },
     {
@@ -52,7 +49,6 @@ const HUNT = {
         { type: "text", tab: "Gåta", text: "Jag hjälper elden att leva och stugan att bli varm. Mina bitar vilar i rader tills någon behöver dem." },
         { type: "scramble", tab: "Pussel", word: "CARPORTEN", reward: "Rätt! Leta efter träet där." },
         { type: "image", tab: "Foto", src: "media/vedstall.jpg", alt: "Närbild på staplade vedklabbar", text: "Var ligger de här?" },
-        { type: "text", tab: "Hjälp", text: "Titta vid vedstället i den öppna carporten." },
       ],
     },
     {
@@ -61,7 +57,6 @@ const HUNT = {
         { type: "text", tab: "Gåta", text: "Ni kan gå ovanpå mig med era fötter. Men godiset gömmer sig där ingen går: under mig." },
         { type: "cipher", tab: "Kod", text: "Kika under det röda", shift: 5 },
         { type: "flashlight", tab: "Lykta", src: "media/dack.jpg", alt: "Saker gömda i mörkret under något rött" },
-        { type: "text", tab: "Hjälp", text: "Lys under det röda däcket som går ut från huset på baksidan." },
       ],
     },
   ],
